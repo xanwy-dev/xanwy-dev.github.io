@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зинченко Владислав Викторович - системный администратор · портфолио</title>
+<meta name="description" content="Портфолио системного администратора: 3 года 11 месяцев опыта, 13 проектов по инфраструктуре, информационной безопасности, сетям и автоматизации.">
+<style>
+:root{
+  --bg:#0e1116;
+  --bg-2:#12161d;
+  --card:#14181f;
+  --card-hover:#181d26;
+  --line:#232a34;
+  --line-soft:#1a2029;
+  --fg:#e8edf3;
+  --fg-dim:#9aa6b4;
+  --fg-mute:#66727f;
+  --accent:#a5b4fc;
+  --accent-soft:rgba(165,180,252,.12);
+  --radius:22px;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 16px 40px -24px rgba(0,0,0,.7);
+  --maxw:1160px;
+  --pad:clamp(14px,4.5vw,24px);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","Inter",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+[data-theme="light"]{
+  --bg:#fbf9f6;
+  --bg-2:#f5f2ed;
+  --card:#ffffff;
+  --card-hover:#ffffff;
+  --line:#e9e3da;
+  --line-soft:#f1ece4;
+  --fg:#1a1a1f;
+  --fg-dim:#57565f;
+  --fg-mute:#8b8781;
+  --accent:#5b5bd6;
+  --accent-soft:rgba(91,91,214,.09);
+  --shadow:0 1px 2px rgba(26,26,31,.04), 0 16px 36px -22px rgba(26,26,31,.2);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--fg);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%}
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background:
+    radial-gradient(760px 420px at 6% -10%, var(--accent-soft), transparent 68%),
+    radial-gradient(640px 360px at 98% -2%, rgba(224,122,95,.07), transparent 70%);
+  pointer-events:none;
+  z-index:0;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);position:relative;z-index:1}
+a{color:inherit;text-decoration:none}
+
+/* ---------- NAV ---------- */
+.nav{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  background:color-mix(in srgb, var(--bg) 82%, transparent);
+  border-bottom:1px solid var(--line-soft);
+}
+.nav-inner{display:flex;align-items:center;gap:clamp(10px,3vw,28px);height:66px;position:relative}
+.brand{font-weight:650;letter-spacing:-.02em;font-size:16px;white-space:nowrap}
+.brand span{color:var(--accent)}
+.nav-links{display:flex;gap:clamp(14px,2vw,24px);margin-left:auto;font-size:14px;color:var(--fg-dim)}
+.nav-links a{transition:color .18s}
+.nav-links a:hover{color:var(--fg)}
+.theme{
+  margin-left:8px;width:36px;height:36px;flex:0 0 auto;
+  display:grid;place-items:center;
+  background:transparent;border:1px solid var(--line);border-radius:10px;
+  color:var(--fg-dim);cursor:pointer;transition:.18s;
+}
+.theme:hover{color:var(--fg);border-color:var(--fg-mute)}
+.theme svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+[data-theme="dark"] .i-sun{display:none}
+[data-theme="light"] .i-moon{display:none}
+.burger{
+  display:none;width:36px;height:36px;flex:0 0 auto;margin-left:8px;
+  place-items:center;gap:4px;background:transparent;
+  border:1px solid var(--line);border-radius:10px;color:var(--fg-dim);
+  cursor:pointer;transition:.18s;
+}
+.burger:hover{color:var(--fg);border-color:var(--fg-mute)}
+.burger span{display:block;width:16px;height:1.7px;background:currentColor;border-radius:2px;transition:.2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(5.7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-5.7px) rotate(-45deg)}
+
+/* ---------- HERO ---------- */
+.hero{padding:clamp(36px,7vw,84px) var(--pad) clamp(32px,5vw,56px)}
+.eyebrow{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--accent);opacity:.6;flex:0 0 auto}
+.hero h1{
+  font-size:clamp(1.85rem,5.6vw,3.3rem);
+  line-height:1.08;letter-spacing:-.03em;font-weight:660;
+}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lead{
+  margin-top:26px;max-width:62ch;font-size:clamp(14.5px,1.6vw,17px);
+  color:var(--fg-dim);
+}
+.contact-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{
+  display:inline-flex;align-items:center;gap:9px;max-width:100%;
+  padding:9px 15px;border:1px solid var(--line);border-radius:100px;
+  font-size:13px;color:var(--fg-dim);background:var(--bg-2);
+  transition:.18s;font-family:var(--mono);overflow-wrap:anywhere;
+}
+.chip:hover{border-color:var(--accent);color:var(--fg);transform:translateY(-1px)}
+.chip svg{width:14px;height:14px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  margin-top:clamp(34px,5vw,64px);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;background:var(--line);
+}
+.stat{background:var(--bg-2);padding:26px 24px;min-width:0}
+.stat b{display:block;font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.03em;font-weight:660;line-height:1.1}
+.stat span{display:block;margin-top:7px;font-size:13px;color:var(--fg-mute);line-height:1.45}
+
+/* ---------- SECTION ---------- */
+.section{padding:clamp(40px,7vw,88px) var(--pad)}
+.section-head{margin-bottom:clamp(24px,3vw,40px)}
+.section-head h2{
+  font-size:clamp(1.35rem,3.4vw,2rem);letter-spacing:-.03em;font-weight:640;
+}
+.section-head p{margin-top:8px;color:var(--fg-mute);font-size:14px}
+
+/* ---------- FILTERS ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(20px,3vw,34px)}
+.filter{
+  font-family:var(--font);font-size:13px;cursor:pointer;
+  padding:8px 14px;border-radius:100px;
+  border:1px solid var(--line);background:transparent;color:var(--fg-dim);
+  transition:.18s;
+}
+.filter:hover{color:var(--fg);border-color:var(--fg-mute)}
+.filter.is-active{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.filter i{font-style:normal;opacity:.55;margin-left:5px;font-size:12px}
+
+/* ---------- GRID ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(12px,1.6vw,16px)}
+.card{
+  position:relative;display:flex;flex-direction:column;min-width:0;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(18px,2.2vw,26px) clamp(16px,2.2vw,24px) clamp(16px,2vw,22px);
+  cursor:pointer;
+  transition:transform .22s cubic-bezier(.2,.7,.3,1),border-color .22s,background .22s;
+  text-align:left;font:inherit;color:inherit;overflow:hidden;
+  animation:rise .45s both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 42%,var(--line));background:var(--card-hover)}
+.card:hover .card-arrow{transform:translate(3px,-3px);color:var(--accent)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.tag{
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:4px 8px;
+}
+.card-arrow{color:var(--fg-mute);transition:.22s;flex:0 0 auto}
+.card-arrow svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:clamp(15.5px,1.7vw,17px);line-height:1.32;letter-spacing:-.015em;font-weight:620;margin-bottom:10px;overflow-wrap:anywhere}
+.card p{font-size:13.5px;color:var(--fg-dim);line-height:1.6;flex:1}
+.card-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;
+  margin-top:20px;padding-top:15px;border-top:1px solid var(--line-soft);
+  font-size:11.5px;color:var(--fg-mute);font-family:var(--mono);
+}
+
+/* ---------- SKILLS ---------- */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:clamp(12px,1.6vw,16px)}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.2vw,24px);min-width:0}
+.skill h3{font-size:12.5px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:16px}
+.skill ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.skill li{font-size:13.8px;color:var(--fg-dim);padding-left:15px;position:relative}
+.skill li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--fg-mute)}
+
+/* ---------- MODAL ---------- */
+.modal{
+  position:fixed;inset:0;z-index:100;display:none;
+  background:rgba(4,6,8,.72);backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  padding:clamp(0px,2vw,24px);overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.modal.is-open{display:block;animation:fade .2s both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal-box{
+  max-width:760px;margin:clamp(0px,4vw,40px) auto;background:var(--bg-2);
+  border:1px solid var(--line);border-radius:20px;
+  animation:pop .26s cubic-bezier(.2,.7,.3,1) both;
+}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:none}}
+.modal-head{padding:clamp(22px,3.4vw,32px) clamp(18px,3.4vw,32px) 0;display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.modal-head .tag{margin-bottom:14px;display:inline-block}
+.modal-head h2{font-size:clamp(1.15rem,2.6vw,1.6rem);line-height:1.28;letter-spacing:-.025em;font-weight:650}
+.modal-meta{margin-top:14px;font-size:12.5px;color:var(--fg-mute);font-family:var(--mono);line-height:1.8;overflow-wrap:anywhere}
+.close{
+  flex:0 0 auto;width:34px;height:34px;display:grid;place-items:center;
+  border:1px solid var(--line);border-radius:9px;background:transparent;
+  color:var(--fg-dim);cursor:pointer;transition:.18s;
+}
+.close:hover{color:var(--fg);border-color:var(--fg-mute)}
+.close svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.modal-body{padding:26px clamp(18px,3.4vw,32px) clamp(26px,3.6vw,34px)}
+.modal-body h4{
+  font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--accent);margin:26px 0 12px;
+}
+.modal-body h4:first-child{margin-top:0}
+.modal-body p{font-size:14.4px;color:var(--fg-dim);line-height:1.7}
+.modal-body ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.modal-body li{
+  font-size:14px;color:var(--fg-dim);line-height:1.65;
+  padding-left:20px;position:relative;
+}
+.modal-body li::before{
+  content:"";position:absolute;left:2px;top:.66em;width:6px;height:6px;
+  border-radius:50%;border:1.5px solid var(--accent);opacity:.75;
+}
+.stacklist{display:flex;flex-wrap:wrap;gap:7px}
+.stacklist span{
+  font-family:var(--mono);font-size:11.5px;padding:5px 10px;border-radius:6px;
+  background:var(--card);border:1px solid var(--line);color:var(--fg-dim);
+}
+
+/* ---------- FOOTER ---------- */
+footer{border-top:1px solid var(--line);margin-top:40px;padding:clamp(36px,6vw,56px) var(--pad) clamp(32px,5vw,48px)}
+.foot-inner{max-width:var(--maxw);margin:0 auto;display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-start}
+.foot-inner h3{font-size:1.15rem;letter-spacing:-.02em;font-weight:620;margin-bottom:10px}
+.foot-inner p{font-size:14px;color:var(--fg-mute);max-width:38ch}
+.foot-contacts{display:flex;flex-direction:column;gap:9px;font-size:13.5px;font-family:var(--mono);min-width:0}
+.foot-contacts a{color:var(--fg-dim);transition:.18s;overflow-wrap:anywhere}
+.foot-contacts a:hover{color:var(--accent)}
+.copy{margin-top:36px;font-size:11.5px;color:var(--fg-mute);font-family:var(--mono);line-height:1.7}
+
+/* ---------- HERO PHOTO ---------- */
+.hero-grid{display:grid;grid-template-columns:1.4fr .6fr;gap:clamp(24px,5vw,64px);align-items:center}
+.hero-text{min-width:0}
+.hero-photo{
+  position:relative;aspect-ratio:4/5;border-radius:26px;overflow:hidden;min-width:0;
+  border:1px solid var(--line);background:var(--bg-2);box-shadow:var(--shadow);
+}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.photo-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px;text-align:center}
+.photo-fallback[hidden]{display:none}
+.photo-initials{font-size:15px;font-weight:600;letter-spacing:.06em;color:var(--fg-dim);opacity:.8}
+.photo-pick{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--fg-dim);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;transition:.2s}
+.photo-pick:hover{color:var(--fg);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.photo-pick input{display:none}
+
+/* ---------- ABOUT ---------- */
+.about-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(12px,1.6vw,16px);align-items:start}
+.about-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.4vw,28px);min-width:0}
+.about-card p{font-size:14.4px;color:var(--fg-dim);line-height:1.78}
+.about-card p + p{margin-top:14px}
+.facts{list-style:none;display:flex;flex-direction:column}
+.facts li{display:flex;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line-soft);font-size:13.6px;color:var(--fg-dim);align-items:baseline}
+.facts li:last-child{border-bottom:0}
+.facts li > span{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--fg-mute);flex:0 0 auto}
+.facts li > b{font-weight:560;text-align:right;min-width:0}
+
+/* ---------- TIMELINE ---------- */
+.timeline{display:flex;flex-direction:column;gap:clamp(10px,1.4vw,14px)}
+.job{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.4vw,24px) clamp(16px,2.6vw,26px);transition:border-color .2s;min-width:0}
+.job:hover{border-color:color-mix(in srgb, var(--accent) 35%, var(--line))}
+.job-title{display:flex;align-items:center;gap:14px;min-width:0;flex-wrap:wrap}
+.job-logo{flex:0 0 auto;display:grid;place-items:center;background:#fff;border-radius:12px;padding:7px 9px;height:44px}
+.job-logo img{max-height:20px;max-width:104px;height:auto;width:auto;object-fit:contain;display:block}
+.job-head{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between;margin-bottom:4px}
+.job h3{font-size:clamp(15px,1.7vw,16px);font-weight:630;letter-spacing:-.015em;line-height:1.35}
+.job .co{font-size:13px;color:var(--fg-dim);margin-top:2px}
+.job .period{font-family:var(--mono);font-size:11px;color:var(--fg-mute);white-space:nowrap}
+.job .dur{
+  display:inline-block;margin-left:6px;font-family:var(--mono);font-size:10.5px;
+  color:var(--accent);background:var(--accent-soft);border-radius:5px;padding:2px 6px;
+  letter-spacing:.04em;white-space:nowrap;
+}
+.job ul{margin-top:14px;list-style:none;display:flex;flex-direction:column;gap:8px}
+.job li{font-size:13.6px;color:var(--fg-dim);padding-left:16px;position:relative;line-height:1.62}
+.job li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.65}
+.job li b{color:var(--fg);font-weight:600}
+.job-total{
+  display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;
+  margin-bottom:18px;font-family:var(--mono);font-size:11.5px;color:var(--fg-mute);
+}
+.job-total strong{color:var(--fg-dim);font-weight:600}
+
+/* ---------- EDU ---------- */
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(12px,1.6vw,16px)}
+.edu{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.2vw,24px);min-width:0}
+.edu .year{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;color:var(--accent)}
+.edu h3{font-size:15px;margin:11px 0 6px;font-weight:630;line-height:1.38}
+.edu p{font-size:13.2px;color:var(--fg-mute);line-height:1.62}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.badge{
+  font-family:var(--mono);font-size:11.5px;padding:7px 12px;border-radius:100px;
+  border:1px solid var(--line);color:var(--fg-dim);background:var(--bg-2);
+}
+
+.card,.skill,.about-card,.job,.edu{border-radius:20px}
+.card{box-shadow:var(--shadow)}
+
+/* --- логотип без файла: текстовая плашка --- */
+.job-logo.no-logo{background:#eceef2;color:#20242c;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.07em;padding:0 12px}
+.job-logo.no-logo img{display:none}
+
+/* ================= ADAPTIVE ================= */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1.15fr .85fr;gap:clamp(20px,4vw,40px)}
+  .about-grid{grid-template-columns:1.2fr 1fr}
+  .stats{margin-top:44px}
+}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-photo{max-width:260px;aspect-ratio:1/1;margin-inline:auto}
+  .about-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .stat{padding:20px 18px}
+}
+@media (max-width:760px){
+  .nav-inner{height:60px}
+  .burger{display:grid;margin-left:0}
+  .theme{margin-left:auto}
+  .nav-links{
+    position:absolute;top:100%;left:calc(var(--pad) * -1);right:calc(var(--pad) * -1);
+    margin:0;padding:6px var(--pad) 12px;display:none;
+    flex-direction:column;gap:0;align-items:stretch;
+    background:var(--bg-2);border-bottom:1px solid var(--line);
+    box-shadow:0 18px 30px -24px rgba(0,0,0,.6);
+  }
+  .nav-links.is-open{display:flex;animation:fade .18s both}
+  .nav-links a{padding:13px 2px;border-bottom:1px solid var(--line-soft);font-size:15px;color:var(--fg-dim)}
+  .nav-links a:last-child{border-bottom:0}
+  .stats{grid-template-columns:1fr}
+  .stat{padding:20px 18px}
+  .stat b{font-size:1.55rem}
+  .job-head{flex-direction:column;align-items:flex-start;gap:4px}
+  .job .period{white-space:normal}
+  .foot-inner{gap:24px}
+}
+@media (max-width:560px){
+  .modal{padding:0}
+  .modal-box{margin:0;border-radius:0;border:0;min-height:100vh;min-height:100dvh}
+  .modal-head{padding:20px 16px 0}
+  .modal-body{padding:20px 16px 32px}
+  .modal-body li{padding-left:17px;font-size:13.6px}
+  .modal-body p{font-size:13.8px}
+  .hero{padding-top:32px}
+  .card-foot{flex-direction:column;align-items:flex-start;gap:3px}
+  .chip{font-size:12.5px;padding:8px 13px}
+  .lead{margin-top:20px}
+  .contact-row{margin-top:26px}
+  .badge-row{margin-top:22px}
+  .foot-contacts a{font-size:13px}
+}
+@media (max-width:380px){
+  :root{--radius:18px}
+  .brand{font-size:15px}
+  .hero h1{font-size:1.72rem}
+  .eyebrow{font-size:10.5px;letter-spacing:.09em}
+  .facts li{flex-direction:column;align-items:flex-start;gap:3px}
+  .facts li > b{text-align:left}
+  .filter{font-size:12px;padding:7px 11px}
+  .badge{font-size:11px;padding:6px 10px}
+  .contact-row .chip{width:100%;justify-content:center}
+  .job-logo{height:36px;padding:5px 7px}
+  .job-logo img{max-height:16px;max-width:70px}
+  .stat b{font-size:1.35rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">Зинченко Владислав Викторович<span>.</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">Обо мне</a>
+      <a href="#projects">Проекты</a>
+      <a href="#experience">Опыт</a>
+      <a href="#skills">Навыки</a>
+      <a href="#education">Образование</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <button class="theme" id="themeToggle" aria-label="Сменить тему" type="button">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+    </button>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="navLinks" type="button">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">Зинченко Владислав Викторович · Системный администратор · Белгород</p>
+        <h1>Инфраструктура,<br>безопасность и <em>автоматизация</em></h1>
+        <p class="lead">
+          Почти четыре года в ИТ: от техника-инженера до системного администратора предприятия
+          на 250+ рабочих мест, затем поддержка распределённой инфраструктуры холдинга «Мираторг»
+          на 1200+ пользователей. Active Directory и GPO, Hyper-V и VMware, антивирусный контур,
+          резервное копирование, сети, ЭДО и ЭЦП, внутренние сервисы и автоматизация на PowerShell.
+        </p>
+        <p class="lead" style="margin-top:14px">
+          Люблю задачи, где нужно не «перезагрузить и посмотреть», а разобраться и сделать так,
+          чтобы больше не ломалось.
+        </p>
+
+        <div class="contact-row">
+          <a class="chip" href="mailto:+7 950 715 27 54">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6.5 9 6 9-6"/></svg>
+            +7 950 715 27 54
+          </a>
+          <a class="chip" href="https://t.me/@xanwy" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l5 2 2 6 3.5-4 5 3.5z"/></svg>
+            @@xanwy
+          </a>
+        </div>
+      </div>
+
+      <figure class="hero-photo" id="photoBox">
+        <img id="photoImg" src="my.png" alt="Зинченко Владислав Викторович" data-fallback-src="my.jpg">
+        <div class="photo-fallback" id="photoFallback" hidden>
+          <span class="photo-initials">Зинченко Владислав Викторович</span>
+          <label class="photo-pick">
+            Загрузить фото
+            <input type="file" accept="image/*" id="photoInput">
+          </label>
+        </div>
+      </figure>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>20+</b><span>корпоративных систем в стеке: AD, Hyper-V, Exchange, Zabbix, KSC</span></div>
+      <div class="stat"><b>13</b><span>проектов описано в портфолио</span></div>
+      <div class="stat"><b>3 года 11 месяцев</b><span>релевантного опыта в ИТ · 1200+ пользователей на поддержке</span></div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="about">
+    <div class="section-head">
+      <h2>Обо мне</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <p>
+          Карьеру в ИТ начинал техником-инженером, вырос до системного администратора предприятия
+          (инфраструктура на 250+ рабочих мест), затем почти два года администрировал сервисы
+          в агропромышленном холдинге «Мираторг»: Service Desk на 1200+ пользователей,
+          Hyper-V и VMware, Microsoft Exchange, Zabbix, VLAN и IP-телефония, ЭДО и ЭЦП.
+          Сейчас в Finntrail отвечаю за Active Directory и GPO, автоматизацию рутины на PowerShell,
+          безопасность внутреннего контура, поддержку пользователей и корпоративные ВКС.
+        </p>
+        <p>
+          Закончил ОГАПОУ «БИК» с красным дипломом по направлению «Информационные системы
+          и программирование». Сейчас получаю высшее образование в БГТУ Им. Шухова по специальности
+          «Информационные технологии и защита информации», пройдена профессиональная
+          переподготовка по информационной безопасности.
+        </p>
+        <p>
+          По характеру - спокойный и последовательный: сначала разбираюсь в причине, потом чиню
+          так, чтобы проблема не вернулась, и стараюсь объяснять сложное человеческим языком.
+          Веду базу знаний, чтобы типовые задачи решались быстрее и новички адаптировались легче.
+        </p>
+      </div>
+      <div class="about-card">
+        <ul class="facts">
+          <li><span>Опыт</span><b>3 года 11 месяцев</b></li>
+          <li><span>Возраст</span><b>22 года</b></li>
+          <li><span>Город</span><b>Санкт-Петербург</b></li>
+          <li><span>Переезд</span><b>Готов, а также к командировкам</b></li>
+          <li><span>Занятость</span><b>Полная офис, гибрид, удалённо</b></li>
+          <li><span>Образование</span><b>Среднее проф. с отличием; высшее — с 2028 г.</b></li>
+          <li><span>Языки</span><b>Русский — родной, английский — B1</b></li>
+          <li><span>Права</span><b>Категория B, личный автомобиль</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="projects">
+    <div class="section-head">
+      <h2>Проекты</h2>
+      <p>Каждый кейс — задача, реализация, стек и измеримый результат.</p>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="filter is-active" data-filter="all" type="button">Все <i>13</i></button>
+      <button class="filter" data-filter="infra" type="button">Инфраструктура</button>
+      <button class="filter" data-filter="security" type="button">Безопасность</button>
+      <button class="filter" data-filter="net" type="button">Сети</button>
+      <button class="filter" data-filter="auto" type="button">Автоматизация</button>
+      <button class="filter" data-filter="dev" type="button">Разработка</button>
+      <button class="filter" data-filter="import" type="button">Импортозамещение</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="wrap section" id="skills">
+    <div class="section-head">
+      <h2>Навыки</h2>
+      <p>То, чем эти проекты сделаны.</p>
+    </div>
+    <div class="skills">
+      <div class="skill">
+        <h3>Инфраструктура</h3>
+        <ul>
+          <li>Windows Server, Active Directory, DNS, DHCP</li>
+          <li>Групповые политики (GPO) и аудит доступа</li>
+          <li>Hyper-V и VMware: ВМ, квоты, права</li>
+          <li>Терминальные службы RDS, WTware</li>
+          <li>Veeam Backup &amp; Replication</li>
+          <li>Dr.Web Enterprise Security, Kaspersky Endpoint Security (KSC)</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h3>Информационная безопасность</h3>
+        <ul>
+          <li>Аудит веб-сервисов в Burp Suite</li>
+          <li>Honeypot KFSensor и обнаружение вторжений</li>
+          <li>Регламенты и политики ИБ</li>
+          <li>Контроль периферии средствами GPO</li>
+          <li>Настройка межсетевого экрана, UserGate</li>
+          <li>Аудит защищённости ПО и рабочих мест</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h3>Сети и телефония</h3>
+        <ul>
+          <li>Коммутаторы: порты, VLAN, Voice VLAN</li>
+          <li>Автораспределение телефонов по OUI MAC</li>
+          <li>TCP/IP, DNS, ping, nslookup, трассировка</li>
+          <li>PXE/TFTP — загрузка тонких клиентов</li>
+          <li>IP-телефония и настройка аппаратов</li>
+          <li>Мониторинг сети в Zabbix: шаблоны, триггеры</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h3>Автоматизация</h3>
+        <ul>
+          <li>PowerShell и Планировщик заданий</li>
+          <li>Интеграция AD ↔ Битрикс24</li>
+          <li>Автоотчёты и алерты на почту</li>
+          <li>Массовые раскатки и шаблоны конфигураций</li>
+          <li>Учёт ПО и инвентаризация</li>
+          <li>Внутренние веб-инструменты</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h3>Код и данные</h3>
+        <ul>
+          <li>C#, Python, ООП</li>
+          <li>SQL: MS SQL Server, PostgreSQL</li>
+          <li>MS Access, 1С:Бухгалтерия</li>
+          <li>HTML / CSS / JavaScript</li>
+          <li>Visual Studio, VirtualBox</li>
+          <li>Базовые навыки C++</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h3>Импортозамещение</h3>
+        <ul>
+          <li>Astra Linux, РЕД ОС</li>
+          <li>Р7-Офис, МойОфис</li>
+          <li>Postgres Pro в связке с 1С</li>
+          <li>КриптоПро CSP, ViPNet, ЭЦП и сертификаты</li>
+          <li>ЭДО: СБИС, Контур/Диадок, Астрал Подпись</li>
+          <li>Аудит и матрица перехода</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="badge-row">
+      <span class="badge">Service Desk</span>
+      <span class="badge">SLA 95%</span>
+      <span class="badge">MS Office</span>
+      <span class="badge">Microsoft Exchange</span>
+      <span class="badge">Outlook</span>
+      <span class="badge">PaperCut MF</span>
+      <span class="badge">СКУД Octagram</span>
+      <span class="badge">UserGate</span>
+      <span class="badge">Kaspersky KSC</span>
+      <span class="badge">Stunnel</span>
+      <span class="badge">Burp Suite</span>
+      <span class="badge">Zabbix</span>
+      <span class="badge">Hyper-V</span>
+      <span class="badge">VMware</span>
+      <span class="badge">pfSense</span>
+      <span class="badge">Jira и Confluence</span>
+      <span class="badge">MS Visio / Draw.io</span>
+      <span class="badge">Английский B1</span>
+      <span class="badge">Права категории B</span>
+    </div>
+  </section>
+
+  <section class="wrap section" id="experience">
+    <div class="section-head">
+      <h2>Опыт работы</h2>
+      <p>Почти четыре года в ИТ: поддержка, агрохолдинг, предприятие, внутренние сервисы.</p>
+    </div>
+
+    <div class="job-total">
+      <strong>Суммарный стаж: 3 года 11 месяцев</strong>
+      <span>6 мест · от техника-инженера до системного администратора</span>
+    </div>
+
+    <div class="timeline">
+      <article class="job">
+        <div class="job-head">
+          <div class="job-title">
+            <span class="job-logo"><img src="finntrail.png" alt="Finntrail" onerror="this.parentNode.remove()"></span>
+            <div>
+              <h3>Системный администратор - Finntrail</h3>
+              <div class="co">ИТ-компания · внутренние сервисы, поддержка L2/L3, безопасность контура</div>
+            </div>
+          </div>
+          <span class="period">Апрель 2026 — настоящее время <span class="dur">9 мес.</span></span>
+        </div>
+        <ul>
+          <li>Техническая поддержка пользователей уровней: обработка обращений в Jira, подготовка и сопровождение рабочих мест, разбор сложных инцидентов.</li>
+          <li>Администрирование и обслуживание корпоративных систем <b>ВКС и переговорных комнат</b> — бесперебойное проведение онлайн-встреч и совещаний.</li>
+          <li>Администрирование <b>Active Directory</b>: учётные записи, права доступа, групповые политики (GPO).</li>
+          <li>Автоматизация рутинных задач администрирования на <b>PowerShell</b> и внутренними веб-инструментами.</li>
+          <li>Информационная безопасность внутреннего контура: мониторинг сетевых аномалий, аудит локальных веб-сервисов на уязвимости.</li>
+          <li>Автоматизировал уведомления о смене паролей AD в Битрикс24: PowerShell-скрипт по расписанию считает остаток дней до истечения пароля и пишет его в атрибут для штатной синхронизации с порталом.</li>
+          <li>Разработал веб-генератор фирменных email-подписей (HTML/CSS/JS, автообрезка фото, табличная вёрстка под движок Outlook, обратный разбор HTML).</li>
+          <li>Внедрил honeypot KFSensor: имитация атак, эмуляция корпоративных сервисов и MikroTik Winbox, шифрованная доставка алертов через Stunnel.</li>
+          <li>Провёл аудит безопасности локального веб-сервиса в Burp Suite: SQL-инъекции, брутфорс панели суперпользователя, отчёт PoC с рекомендациями.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <div class="job-title">
+            <span class="job-logo"><img src="miratorg.png" alt="Мираторг" onerror="this.parentNode.remove()"></span>
+            <div>
+              <h3>Системный администратор - АПХ «Мираторг»</h3>
+              <div class="co">Агропромышленный холдинг · распределённая инфраструктура, 1200+ пользователей</div>
+            </div>
+          </div>
+          <span class="period">Июль 2024 — март 2026 <span class="dur">1 г. 10 мес.</span></span>
+        </div>
+        <ul>
+          <li><b>Service Desk и инциденты:</b> полный цикл обработки обращений 1200+ пользователей в распределённой инфраструктуре, классификация и приоритизация по внутренним SLA — <b>95% решённых в срок</b>.</li>
+          <li><b>База знаний в Confluence:</b> описал типовые сценарии и регламенты — время решения повторяющихся задач сократилось примерно на 30%, новички адаптируются заметно быстрее.</li>
+          <li><b>IP-телефония:</b> настройка, перенос и диагностика аппаратов, включая смену VLAN, профилей и прав; поддержка телефонной сети при перемещениях сотрудников и изменении структуры.</li>
+          <li><b>ЭДО, ЭЦП и сертификаты:</b> диагностика и восстановление документооборота с контрагентами (Контур/Диадок), установка, обновление и отзыв квалифицированных сертификатов (Астрал Подпись), настройка криптопровайдеров КриптоПро и ViPNet, устранение конфликтов с другим ПО.</li>
+          <li><b>Виртуализация Hyper-V / VMware:</b> управление парком из 40+ виртуальных машин — создание, удаление, миграция, расчёт и расширение квот по CPU, RAM и дисковому пространству, разбор сбоев.</li>
+          <li><b>Мониторинг в Zabbix:</b> шаблоны, триггеры и оповещения для критических узлов, контроль загрузки каналов, доступности серверов и ИБП, участие в анализе инцидентов по данным мониторинга.</li>
+          <li><b>Коммутаторы и VLAN:</b> первичная настройка и замена оборудования, сегментация сети, трассировка подключений, маски MAC-адресов для динамического назначения VLAN.</li>
+          <li><b>Microsoft Outlook / Exchange:</b> управление почтовыми ящиками, правами доступа, общими календарями и папками; настройка профилей, решение проблем с подключением, синхронизацией и архивами.</li>
+          <li><b>Антивирусная защита Kaspersky Endpoint Security</b> через KSC: централизованные политики, контроль обновлений, сканирование по расписанию, реагирование на срабатывания.</li>
+          <li><b>UserGate:</b> ведение Whitelist/Blacklist адресов и управление группами доступа в интернет по подразделениям.</li>
+          <li><b>Проект печати на PaperCut MF по RFID-пропускам</b> (реализован): связка с действующей СКУД, очереди и правила маршрутизации, квоты, интеграция с AD и считывателями на всех МФУ — расход бумаги снижен на 40%, появилась прозрачная отчётность по подразделениям.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <div class="job-title">
+            <span class="job-logo"><img src="sokol.png" alt="Сокол-АТС" onerror="this.parentNode.remove()"></span>
+            <div>
+              <h3>Системный администратор - ЗАО «Сокол-АТС»</h3>
+              <div class="co">Предприятие, Белгород · 250+ рабочих мест в домене Active Directory</div>
+            </div>
+          </div>
+          <span class="period">Декабрь 2023 — Июль 2024 <span class="dur">8 мес.</span></span>
+        </div>
+        <ul>
+          <li><b>Безопасность инфраструктуры и рабочих мест (250+)</b>: стационарные ПК, ноутбуки и терминалы — Active Directory, DNS, Hyper-V, антивирусная сеть, ERP-система, СКУД; контроль соответствия внутренним политикам и требованиям к защите информации.</li>
+          <li><b>Active Directory и DNS:</b> полное управление доменной инфраструктурой — создание, перемещение, блокировка учётных записей и подразделений; регулярный аудит сетевого периметра и прав пользователей.</li>
+          <li><b>Hyper-V:</b> развёртывание, настройка и обслуживание виртуальных машин, контроль ресурсов (CPU, RAM, диски, сеть), настройка резервного копирования ВМ и их восстановление.</li>
+          <li><b>Антивирусная сеть Dr.Web:</b> централизованное управление через консоль администрирования, обновление баз, политики сканирования, реагирование на инциденты, мониторинг лицензий и статуса защиты на всех 250+ устройствах.</li>
+          <li><b>GPO против утечек данных:</b> ограничение внешних носителей по PID, блокировка передачи файлов через облачные сервисы и личные почтовые клиенты, запрет несанкционированной установки ПО и изменения системных настроек, политики аудита доступа к конфиденциальным папкам; ежеквартальный анализ эффективности и актуализация политик.</li>
+          <li><b>План-схемы проектов:</b> визуальные схемы текущего и целевого состояния инфраструктуры и сети в MS Visio и Draw.io, ведение документации по всем изменениям, презентация схем руководству для согласования решений.</li>
+          <li><b>Импортозамещение ПО:</b> анализ импортного ПО и подбор отечественных аналогов по функциональным требованиям, тестирование и поэтапный переход на Astra Linux и РЕД ОС, Р7-Офис / МойОфис, Postgres Pro; сопровождение пользователей в период замены, участие в дорожной карте импортозамещения предприятия.</li>
+          <li><b>Проект Veeam Backup:</b> выделенный сервер, тестовое окружение, проверка функций и политик, затем рабочая эксплуатация — регулярное копирование приоритетных станций, серверов, ВМ и сетевых папок, архив для возврата системы к рабочему состоянию, сокращение простоев за счёт быстрого восстановления.</li>
+          <li><b>Проект переноса серверов 1С на локальный сервер:</b> аудит нагрузки и ролей трёх серверов, объединение баз и служб на одном физическом сервере без потери производительности, включение и настройка pfSense по принципу «всё запрещено по умолчанию» с белым списком IP команды поддержки и минимальным набором портов для 1С — контролируемый удалённый доступ и меньше затрат на поддержку.</li>
+          <li>Поддержка и настройка ПО СКУД Octagram: решение типовых сбоев, редактирование базы данных, настройка сервиса для ответственных за СКУД.</li>
+          <li>Ежедневная отчётность о проделанной работе.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <div class="job-title">
+            <span class="job-logo"><img src="sokol.png" alt="" onerror="this.parentNode.remove()"></span>
+            <div>
+              <h3>Инженер-программист - ЗАО «Сокол-АТС»</h3>
+              <div class="co">Белгород</div>
+            </div>
+          </div>
+          <span class="period">Август 2023 — Декабрь 2023 <span class="dur">5 мес.</span></span>
+        </div>
+        <ul>
+          <li>Настройка и тестирование информационных систем.</li>
+          <li>Диагностика и настройка рабочих мест, техническая поддержка пользователей (250+ мест).</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <div class="job-title">
+            <span class="job-logo"><img src="sokol.png" alt="" onerror="this.parentNode.remove()"></span>
+            <div>
+              <h3>Техник-инженер - ЗАО «Сокол-АТС»</h3>
+              <div class="co">Белгород</div>
+            </div>
+          </div>
+          <span class="period">Апрель 2023 — Август 2023 <span class="dur">5 мес.</span></span>
+        </div>
+        <ul>
+          <li>Настройка и тестирование информационных систем, диагностика и настройка рабочих мест.</li>
+          <li>Обслуживание парка МФУ и техническая поддержка пользователей (250+ мест).</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <div class="job-title">
+            <div>
+              <h3>Программист — ОГАПОУ БМТК «Инженер-электроник»</h3>
+              <div class="co">Совмещение с учёбой</div>
+            </div>
+          </div>
+          <span class="period">Ноябрь 2022 — Декабрь 2022 <span class="dur">2 мес.</span></span>
+        </div>
+        <ul>
+          <li>Работа с информационными базами и 1С, СБИС, ЭЦП.</li>
+          <li>Техническая поддержка пользователей.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section" id="education">
+    <div class="section-head">
+      <h2>Образование</h2>
+      <p>Информационные системы и программирование, плюс отдельная переподготовка по ИБ.</p>
+    </div>
+    <div class="edu-grid">
+      <div class="edu">
+        <div class="year">2028</div>
+        <h3>Белгородский государственный технологический университет им. В. Г. Шухова</h3>
+        <p>Институт информационных технологий и управляющих систем. Информационные системы, бакалавр информационных систем.</p>
+      </div>
+      <div class="edu">
+        <div class="year">2024</div>
+        <h3>ОГАПОУ «Белгородский индустриальный колледж»</h3>
+        <p>Специальность «Информационные системы и программирование». Диплом с отличием.</p>
+      </div>
+      <div class="edu">
+        <div class="year">2023</div>
+        <h3>Информационная безопасность организаций и предприятий</h3>
+        <p>Профессиональная переподготовка, Институт мониторинга и оценки информационной безопасности.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="foot-inner">
+    <div>
+      <h3>Зинченко Владислав Викторович</h3>
+      <p>Системный администратор. Инфраструктура, информационная безопасность, сети и внутренние инструменты.</p>
+      <p>Ищу команду, где можно расти в сторону инфраструктуры и информационной безопасности.</p>
+      <p class="copy">© <span id="year"></span> Зинченко Владислав Викторович · Белгород · готов к переезду и командировкам</p>
+    </div>
+    <div class="foot-contacts">
+      <a href="mailto:+7 950 715 27 54">+7 950 715 27 54</a>
+      <a href="https://t.me/@xanwy" target="_blank" rel="noopener">Telegram: @xanwy</a>
+      <a href="#top">↓ наверх</a>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box" id="modalBox">
+    <div class="modal-head">
+      <div>
+        <span class="tag" id="modalTag"></span>
+        <h2 id="modalTitle"></h2>
+        <div class="modal-meta" id="modalMeta"></div>
+      </div>
+      <button class="close" id="closeBtn" aria-label="Закрыть" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const CATS = {
+  infra: "Инфраструктура",
+  security: "Безопасность",
+  net: "Сети",
+  auto: "Автоматизация",
+  dev: "Разработка",
+  import: "Импортозамещение"
+};
+
+const PROJECTS = [
+  {
+    cat: "infra",
+    company: "ЗАО «Сокол-АТС»",
+    role: "Системный администратор",
+    year: "250+ хостов",
+    title: "Централизованная антивирусная защита Dr.Web Enterprise",
+    summary: "Единый контур антивирусной защиты на 250+ рабочих станций и серверов: сервер управления, удалённое развёртывание агентов, политики с технологическими исключениями.",
+    task: "Внедрить централизованную платформу управления антивирусной защитой: закупка и лицензирование, сервер управления, удалённая установка агентов на весь парк, политики с исключениями для бизнес-ПО и ежедневная отчётность.",
+    steps: [
+      "Аудит парка для точного расчёта лицензий, закупка ключевых файлов; сервер Dr.Web развёрнут на выделенной ВМ, настроено автоматическое скачивание обновлений по расписанию — клиенты обновляются только с локального сервера, не нагружая интернет-канал.",
+      "Интеграция с Active Directory: автоматическая синхронизация структуры OU и обнаружение новых компьютеров в домене.",
+      "Инсталляционные пакеты с сертификатом шифрования и адресом локального сервера; удалённое развёртывание агентов на 250+ машин штатными механизмами сканирования сети.",
+      "Логические группы политик: офисные ПК, станции руководства, серверы 1С/СУБД. Запрет остановки служб, изменения настроек, отключения SpIDer Guard и удаления агента — защита настроек паролем администратора.",
+      "Исключения из сканирования в реальном времени: каталоги баз (.1cd, .mdf, .ldf), журналы транзакций и временные файлы для 1С/СУБД; расписания и исключения для внутреннего ПО на клиентах.",
+      "Фоновое плановое сканирование с пониженным приоритетом диска и CPU, мгновенные алерты о заражении, устаревании баз и потере связи с агентом, автоотправка ежедневных сводных отчётов на почту администраторов."
+    ],
+    stack: ["Dr.Web Enterprise Security", "Active Directory", "Windows Server"],
+    results: [
+      "Все 250+ рабочих мест и серверов под единым централизованным контролем.",
+      "Исключено самовольное отключение антивируса, внешний трафик снижен за счёт локального кэша обновлений.",
+      "Бизнес-системы защищены без просадки производительности.",
+      "ИТ-отдел каждое утро получает готовый срез по безопасности сети."
+    ]
+  },
+  {
+    cat: "infra",
+    company: "ЗАО «Сокол-АТС»",
+    role: "Системный администратор",
+    year: "Серверы + топ-пользователи",
+    title: "Отказоустойчивое резервное копирование на Veeam Backup & Replication",
+    summary: "Система бэкапа с нуля: репозиторий с изоляцией прав, инкрементальная схема для Hyper-V, агенты для рабочих станций ключевых сотрудников и политики хранения.",
+    task: "Защитить корпоративные данные от сбоев оборудования, программных ошибок, случайного удаления и шифровальщиков: централизованная система копирования, консистентные бэкапы серверов и критичных рабочих станций, регулярная проверка целостности.",
+    steps: [
+      "Выделен сервер управления Veeam B&R, подготовлено сетевое хранилище с запасом ёмкости и изоляцией прав — доступ к репозиторию только у служебной учётной записи Veeam.",
+      "Серверы виртуализации Hyper-V подключены к консоли; задания настроены для контроллеров домена, 1С, СУБД и файловых серверов.",
+      "Инкрементальная схема с периодическими полными копиями в выходные — ежедневный бэкап в будни ускорен в разы, место на дисках сэкономлено.",
+      "Veeam Agent for Windows централизованно развёрнут на ПК ключевых сотрудников: образ системы для быстрого восстановления при отказе железа плюс инкрементальный бэкап профилей по расписанию в фоне.",
+      "Политика хранения: 7–14 ежедневных точек, еженедельные за месяц, ежемесячные в долгосрочный архив; внедрён регламент тестового восстановления."
+    ],
+    stack: ["Veeam Backup & Replication", "Microsoft Hyper-V", "NAS", "Veeam Agent"],
+    results: [
+      "100% критичной серверной инфраструктуры и рабочих мест топ-менеджмента на автоматическом копировании.",
+      "Устранён риск безвозвратной потери данных на локальных машинах ключевых сотрудников.",
+      "Восстановление проверяется по регламенту, а не по факту аварии."
+    ]
+  },
+  {
+    cat: "infra",
+    company: "ЗАО «Сокол-АТС»",
+    role: "Системный администратор",
+    year: "250+ пользователей",
+    title: "Ферма удалённых рабочих столов на тонких клиентах WTware",
+    summary: "Терминальный сервер Windows RDS и сетевые тонкие клиенты на Raspberry Pi: замена рабочего места за 2 минуты, вся логика на сервере.",
+    task: "Снизить затраты на закупку и обслуживание системных блоков, централизовать управление ПО и обеспечить быструю взаимозаменяемость рабочих мест. Развернуть сервер терминалов и сетевую загрузку тонких клиентов.",
+    steps: [
+      "Развёрнут программный комплекс WTware; настроено автоматическое подключение к терминальному серверу при включении клиента.",
+      "Для Raspberry Pi подготовлена загрузочная конфигурация — быстрое тиражирование новых устройств без ручной настройки.",
+      "Службы TFTP/HTTP обеспечивают сетевую загрузку: клиент стартует по PXE за 15–20 секунд и возвращает сотрудника в его активную сессию."
+    ],
+    stack: ["Windows Server", "RDS", "WTware", "Raspberry Pi", "PXE/TFTP"],
+    results: [
+      "Десятки рабочих мест переведены на дешёвые и надёжные бездисковые клиенты.",
+      "Замена вышедшего из строя места — 2 минуты: подключить любой исправный клиент в сеть.",
+      "Пользовательское ПО и данные централизованы, поддержка упрощена."
+    ]
+  },
+  {
+    cat: "security",
+    company: "ЗАО «Сокол-АТС»",
+    role: "Системный администратор",
+    year: "250+ сотрудников",
+    title: "Пересборка с нуля и пусконаладка СКУД Octagram",
+    summary: "Чистая база данных, актуализация штата, переинициализация контроллеров и считывателей — без остановки пропускного режима.",
+    task: "Из-за накопленных ошибок, некорректной структуры прав и сбоев требовалось полностью пересобрать СКУД Octagram: чистая БД, перенос актуального штата, перенастройка контроллеров и логики проходов без остановки пропускного режима.",
+    steps: [
+      "Полное резервное копирование текущей конфигурации, развёртывание серверного ПО на выделенном сервере, инициализация чистой БД и настройка регулярного автобэкапа.",
+      "Аудит штата совместно с отделом кадров: удалены уволенные, дубликаты карточек и «мёртвые» ключи; выстроена структура по отделам и должностям, перенесены карточки с привязкой идентификаторов ключей.",
+      "Сброс и повторная инициализация контроллеров, настройка считывателей на дверях и турникетах: режимы «Вход/Выход», время удержания замка, обработка тревог (взлом, удержание двери).",
+      "Обновлённая конфигурация и база ключей загружены в память контроллеров — автономная работа при обрыве связи с сервером.",
+      "Оборудовано рабочее место поста охраны с журналом событий в реальном времени, проверена корректность отчётов по учёту рабочего времени."
+    ],
+    stack: ["СКУД Octagram", "Microsoft Access", "Контроллеры доступа"],
+    results: [
+      "Система переведена на чистую стабильную БД без накопленных ошибок.",
+      "Устранены «мёртвые» пропуска уволенных, приведена в порядок матрица прав доступа.",
+      "Стабильная работа турникетов и дверей, корректные табели для HR и бухгалтерии."
+    ]
+  },
+  {
+    cat: "import",
+    company: "ЗАО «Сокол-АТС»",
+    role: "Системный администратор",
+    year: "250+ рабочих мест",
+    title: "Импортозамещение: миграция на Astra Linux, Р7-Офис и Postgres Pro",
+    summary: "Аудит парка, матрица требований, тестовый стенд в Hyper-V, пилот и поэтапный перевод сотрудников без простоев.",
+    task: "В рамках требований ФСТЭК подготовить и провести поэтапный перевод инфраструктуры с импортного ПО на отечественные аналоги из реестра, сохранив работоспособность бизнес-процессов и минимизировав простои.",
+    steps: [
+      "Полная инвентаризация импортного ПО на станциях и серверах; матрица функциональных требований от подразделений и подбор стека: Astra Linux, Р7-Офис / МойОфис, Postgres Pro.",
+      "В Hyper-V развёрнут изолированный стенд с Astra Linux, РЕД ОС и Postgres Pro.",
+      "Комплексное тестирование совместимости: ввод Linux-станций в домен AD, работа клиента 1С, агенты Dr.Web под Linux, отображение сложных шаблонов с макросами в Р7/МойОфис, сетевая печать и сканирование (CUPS/SANE).",
+      "Эталонные образы рабочих станций с преднастроенным ПО и сетевыми дисками — тиражирование ускорено; миграция пилотной группы из разных отделов со сбором обратной связи.",
+      "Поэтапный перевод без остановки подразделений, оперативная поддержка в период адаптации и наглядные памятки для сотрудников."
+    ],
+    stack: ["Astra Linux", "РЕД ОС", "Р7-Офис", "МойОфис", "Postgres Pro", "Hyper-V", "КриптоПро CSP"],
+    results: [
+      "Сформирована карта импортозамещения, подтверждена совместимость стека со всеми ключевыми сервисами.",
+      "Пилот и последующие этапы прошли планово, без критических простоев.",
+      "Поток типовых обращений в поддержку снижен за счёт памяток."
+    ]
+  },
+  {
+    cat: "security",
+    company: "ЗАО «Сокол-АТС»",
+    role: "Системный администратор",
+    year: "250+ рабочих мест",
+    title: "Блокировка съёмных носителей и контроль периферии через GPO",
+    summary: "Штатными средствами Windows Server: белый список корпоративных флешек по Hardware ID, чёрный список классов устройств, запрет чтения и записи.",
+    task: "Предотвратить утечку конфиденциальной информации через съёмные носители и исключить занос вредоносного ПО с личных устройств, сохранив работу с утверждённым пулом корпоративных флешек.",
+    steps: [
+      "Аудит корпоративных USB-накопителей; через «Диспетчер устройств» собраны Hardware IDs (VID/PID) и Device Instance Path — чтобы исключить подмену на аналогичную модель.",
+      "Создан отдельный GPO для целевых OU; включена политика «Запретить установку устройств, не описанных другими параметрами» — блокирует автоматическую установку драйверов нового оборудования.",
+      "Белый список VID/PID служебных флешек и базовых системных классов внесён в «Разрешить установку устройств…», чтобы не заблокировать штатную периферию.",
+      "Чёрный список классов: переносные устройства (WPD — смартфоны, планшеты, плееры) и CD/DVD-приводы — закрывает обход через MTP/PTP и внешние оптические приводы.",
+      "Запрет чтения и записи для класса «Съёмные диски», принудительная очистка кэша ранее установленных драйверов и gpupdate /force; обкатка на тестовой группе, затем масштабирование на весь парк."
+    ],
+    stack: ["Active Directory", "GPMC", "Windows Server"],
+    results: [
+      "Канал утечки через неконтролируемые USB, приводы и мобильные устройства закрыт на 250+ ПК.",
+      "Исключён занос вредоносного ПО с личных флешек.",
+      "Бизнес-процессы сохранены за счёт белого списка носителей — без закупки сторонних DLP."
+    ]
+  },
+  {
+    cat: "security",
+    company: "ЗАО «Сокол-АТС»",
+    role: "Системный администратор",
+    year: "База регламентов ИБ",
+    title: "Внутренние регламенты и стандарты информационной безопасности",
+    summary: "Парольная политика и журнал привилегированного доступа, чек-лист ввода рабочего места в эксплуатацию, физическая защита оборудования.",
+    task: "Формализовать правила работы с учётными записями и процессами подготовки рабочих мест, закрыв как программные, так и физические уязвимости.",
+    steps: [
+      "Парольная политика: сроки жизни и ротация паролей, повышенные требования для административных учётных записей, критерии сложности — синхронизировано с доменными политиками.",
+      "Внедрён журнал фиксации ввода административного пароля на рабочих станциях: дата, время, имя ПК, ФИО, причина повышения привилегий, ответственный инженер.",
+      "Стандарт ввода рабочего места в эксплуатацию — пошаговый чек-лист: образ ОС и корпоративное ПО, включение в домен, проверка применимости GPO, установка и обновление антивируса, права локальных учётных записей.",
+      "Регламент физической безопасности: опечатывание корпусов ПК и пломбирование/заглушки неиспользуемых портов (USB, COM, LPT)."
+    ],
+    stack: ["Нормативная документация", "Active Directory", "Средства пломбирования"],
+    results: [
+      "Ввод нового ПК в эксплуатацию ускорен, риск пропуска базовых настроек безопасности сведён к нулю.",
+      "Обеспечена полная подотчётность привилегированных учётных записей.",
+      "Закрыты базовые векторы физических атак на рабочие станции."
+    ]
+  },
+  {
+    cat: "auto",
+    company: "АПХ «Мираторг»",
+    role: "Системный администратор",
+    year: "Весь офис · парк МФУ",
+    title: "Авторизованная печать PaperCut MF с интеграцией в СКУД",
+    summary: "Find-Me Printing: документ удерживается на сервере и печатается только после прикладывания пропуска к любому МФУ. Квоты и аналитика затрат.",
+    task: "Защитить конфиденциальные документы, исключив забытые в лотке распечатки, сократить нецелевой расход бумаги и тонера и получить прозрачную аналитику затрат — при этом авторизация по действующему электронному пропуску на любом МФУ.",
+    steps: [
+      "На выделенном сервере развёрнут PaperCut MF с базой данных; выполнена интеграция с Active Directory для автоматической синхронизации учётных записей, применения политик и квот.",
+      "Закуплены считыватели и лицензии для Kyocera; на сетевые МФУ установлены RFID-считыватели и встроенные терминалы PaperCut на экранах принтеров.",
+      "Саморегистрация карты: при замене пропуска сотрудник сам привязывает новую карту на любом МФУ, один раз введя доменные логин и пароль.",
+      "Find-Me Printing: через GPO развёрнута единая виртуальная очередь — задание удерживается на сервере до прикладывания пропуска к любому удобному МФУ.",
+      "Квоты и лимиты в разрезе подразделений и должностей с автоматическим ежемесячным пополнением баланса; подготовлена краткая инструкция и система переведена в промышленную эксплуатацию."
+    ],
+    stack: ["PaperCut MF", "Active Directory", "GPO", "МФУ Kyocera", "RFID"],
+    results: [
+      "Документы печатаются только в присутствии владельца — конфиденциальность документооборота обеспечена.",
+      "Расход бумаги и картриджей заметно сокращён за счёт отмены забытых заданий, дуплексной печати и квот.",
+      "Сотрудник отправляет файл в единую очередь и забирает его на любом свободном МФУ."
+    ]
+  },
+  {
+    cat: "net",
+    company: "АПХ «Мираторг»",
+    role: "Системный администратор",
+    year: "Площадки холдинга",
+    title: "Voice VLAN по маскам MAC-адресов (OUI) на коммутаторах",
+    summary: "IP-телефоны сами попадают в голосовой VLAN по префиксу MAC — ручная настройка порта перед подключением больше не нужна.",
+    task: "Каждый новый IP-телефон требовал ручной настройки VLAN до подключения в порт. При переездах и замене оборудования это отнимало время инженеров и приводило к простоям из-за ошибок и забытого VLAN.",
+    steps: [
+      "Аудит парка IP-телефонов: все аппараты принадлежат ограниченному пулу вендоров и имеют одинаковые первые три октета MAC-адреса.",
+      "На коммутаторах задан целевой VLAN ID для телефонии, в поле MAC-адреса прописан префикс вида xxxx-xx00-0000, маска ffff-ff00-0000 (24 бита).",
+      "Правило срабатывает на любое устройство с совпадающими первыми октетами, независимо от остальной части адреса.",
+      "Тест на пилотном коммутаторе: одновременно подключены «чистый» телефон с заводскими настройками и рабочая станция в один порт — телефон автоматически попал в нужный VLAN.",
+      "Унифицированный шаблон конфигурации тиражирован на коммутаторы доступа на площадках."
+    ],
+    stack: ["Коммутаторы доступа", "Voice VLAN", "MAC/OUI-фильтры", "IP-телефония"],
+    results: [
+      "Устранена ручная настройка VLAN при вводе в эксплуатацию и перемещении телефонов.",
+      "Снижено количество заявок в Service Desk по неработающей телефонии после перестановок.",
+      "Единый шаблон конфигурации на всех площадках."
+    ]
+  },
+  {
+    cat: "security",
+    company: "Finntrail",
+    role: "Системный администратор / инженер ИБ",
+    year: "Внутренний аудит",
+    title: "Тестирование внутреннего веб-сервиса в Burp Suite: критическая брешь в аутентификации",
+    summary: "Анализ трафика, проверка на SQLi, перебор паролей через Intruder и воспроизводимый отчёт с планом закрытия уязвимости.",
+    task: "Провести внутренний аудит безопасности локального корпоративного веб-сервиса: проверить устойчивость к инъекциям, обходу аутентификации и подбору учётных данных, зафиксировать доказательства и передать отчёт разработке.",
+    steps: [
+      "Браузер настроен на проксирование через Burp Suite с установкой корневого сертификата для инспекции HTTPS; изучена структура запросов формы авторизации и внутренних эндпоинтов — параметры POST, заголовки, токены сессий, коды и длина ответов.",
+      "Перехваченные запросы переданы в Burp Repeater для ручного фаззинга: проверка логина и пароля на SQL-инъекции синтаксическими и логическими пэйлоадами, включая слепые инъекции. Подтверждено корректное экранирование на форме входа.",
+      "В ходе анализа ответов выявлено отсутствие Rate Limiting: нет ограничения частоты запросов, блокировки учётной записи или IP после серии ошибок, не запрашивается второй фактор.",
+      "Запрос авторизации передан в Burp Intruder: определена позиция подстановки пароля администратора, подключён словарь; по фильтрации ответов по длине тела и коду HTTP найден валидный пароль и выполнен вход в панель суперпользователя.",
+      "Подготовлен технический отчёт: шаги воспроизведения, перехваченные HTTP-запросы и рекомендации — прогрессивная задержка и временная блокировка при неудачных попытках, усложнение парольной политики."
+    ],
+    stack: ["Burp Suite (Proxy, Repeater, Intruder)", "HTTP/HTTPS"],
+    results: [
+      "Критическая уязвимость найдена внутренней командой до того, как ею мог воспользоваться злоумышленник.",
+      "Разработке передан воспроизводимый сценарий и чёткий план усиления защиты панели суперпользователя.",
+      "Повышен общий уровень защищённости внутреннего контура за счёт проактивного тестирования."
+    ]
+  },
+  {
+    cat: "auto",
+    company: "Finntrail",
+    role: "Системный администратор",
+    year: "Ежедневно в 08:30",
+    title: "Оповещения об истечении паролей AD через PowerShell и Битрикс24",
+    summary: "Скрипт считает остаток дней до истечения пароля и пишет его в атрибут AD, откуда штатная синхронизация тянет данные в карточку сотрудника.",
+    task: "Стандартные всплывающие уведомления Windows оставались незамеченными, а штатный модуль синхронизации Битрикс24 не читает вычисляемые атрибуты истечения пароля. Требовалось обеспечить ежедневную выгрузку остатка дней в доступный для синхронизации атрибут AD.",
+    steps: [
+      "С администраторами Битрикс24 согласована схема без внешней интеграции и вебхуков: используется штатный механизм синхронизации полей AD.",
+      "Транспортным выбран стандартный строковый атрибут учётной записи, не задействованный в других процессах и корректно маппящийся в пользовательское поле профиля.",
+      "Написан PowerShell-скрипт на модуле ActiveDirectory: выборка активных учётных записей без флага бессрочного пароля, чтение вычисляемого атрибута, конвертация FileTime в дату и расчёт остатка дней.",
+      "Значение записывается в атрибут учётной записи и очищается/обновляется при смене пароля; добавлено локальное логирование выполнения.",
+      "Скрипт размещён на сервере управления и добавлен в Планировщик заданий: ежедневный запуск в 08:30 от имени сервисной учётной записи; синхронизация Битрикс24 подтягивает значение и бизнес-процесс отправляет уведомления за 5, 3 и 1 день."
+    ],
+    stack: ["Active Directory", "PowerShell", "Планировщик заданий", "Битрикс24"],
+    results: [
+      "Данные всех активных сотрудников актуализируются каждый день в 08:30 без участия инженеров.",
+      "Решение штатными средствами — без внешних веб-сервисов и хранения токенов вебхуков.",
+      "Сотрудники меняют пароли вовремя, экстренных заявок на разблокировку стало заметно меньше."
+    ]
+  },
+  {
+    cat: "dev",
+    company: "Finntrail",
+    role: "Системный администратор / разработчик внутренних инструментов",
+    year: "Веб-сервис",
+    title: "Генератор корпоративных email-подписей",
+    summary: "Одностраничный сервис: сотрудник за 2 минуты собирает подпись, а табличная вёрстка с инлайн-стилями гарантирует корректный вид в Outlook.",
+    task: "Не было единого инструмента для создания и обновления подписей: при смене должности, добавочного номера или акций сотрудники писали заявки в ИТ. Требовался генератор, позволяющий собрать и установить фирменную подпись без искажения вёрстки в Microsoft Outlook.",
+    steps: [
+      "Спроектирован одностраничный сервис с формой: ФИО, должность, телефоны, email, Telegram, две настраиваемые кнопки (текст и URL) и опциональная промо-плашка под логотипом.",
+      "Автоматическая обработка изображений: фото кадрируется в круг 100×100 px прямо в браузере — тяжёлые и непропорциональные картинки исключены.",
+      "Вёрстка под движок рендеринга Word: строгая табличная структура с инлайн-стилями; пробелы в тексте кнопок заменяются на &amp;nbsp;, чтобы Outlook не разрывал название на две строки, а логотипу и баннеру жёстко заданы пропорциональные размеры в атрибутах.",
+      "Режим двустороннего редактирования «Загрузить в форму»: вставленный HTML-код текущей подписи разбирается и заполняет все поля — правка одной строки не требует заполнять всё заново.",
+      "Три сценария выгрузки с живым предпросмотром: скопировать визуально, скопировать HTML-код, скачать .html-файл; инструкция по установке опубликована в Confluence и залинкована в шапке сервиса."
+    ],
+    stack: ["HTML/CSS/JS", "Outlook", "Confluence", "Canvas API"],
+    results: [
+      "Поток рутинных заявок в Jira на создание и правку подписей сведён практически к нулю.",
+      "Все исходящие письма приведены к единому стандарту без «поехавшей» вёрстки и битых картинок.",
+      "Маркетинг и продажи обновляют промо-плашки и ссылки самостоятельно."
+    ]
+  },
+  {
+    cat: "security",
+    company: "Finntrail",
+    role: "Системный администратор / инженер ИБ",
+    year: "Honeypot в продуктиве",
+    title: "Honeypot KFSensor для раннего обнаружения атак во внутренней сети",
+    summary: "Ловушка с расширенным профилем сервисов, проверенная на реальных сценариях атак, и защищённая доставка алертов через Stunnel.",
+    task: "Повысить видимость сетевых угроз внутри периметра и обнаруживать злоумышленника при компрометации одной из станций: развернуть honeypot, протестировать детекты на имитациях атак, расширить профиль сервисов и настроить защищённую доставку алертов.",
+    steps: [
+      "Сетевая разведка: сканирование диапазона популярных TCP-портов, проверка сигнатуры Multi-port Scan, агрегирующей множественные подключения с одного IP в единый инцидент.",
+      "Перебор учётных данных: имитация подбора паролей к RDP, SSH, MySQL и PostgreSQL с фиксацией Failure Audit и передаваемых учётных данных в логах сенсора.",
+      "Активность ботов и веб-сканеров: запросы к типичным административным путям (/cgi-bin/, /admin.php, /admin/passwords.txt) для проверки детекта поиска уязвимых интерфейсов.",
+      "Горизонтальное перемещение: проверена реакция на поиск контроллера домена и сетевых ресурсов по LDAP (389), Kerberos (88), SMB/CIFS (139, 445), RPC (135) и перечисление общих каталогов.",
+      "Профиль доработан под реальный ландшафт: добавлены порты, включая MikroTik Winbox (TCP 8291); настроены уровни Severity — низкий для фонового шума, высокий для сканирования, обращений к эмуляторам AD, брутфорса RDP/БД и Winbox.",
+      "Для доставки алертов развёрнут Stunnel в режиме локального SMTP-прокси: принимает нешифрованный трафик KFSensor на localhost и оборачивает его в TLS/SSL при отправке на корпоративный шлюз; критические алерты с деталями инцидента уходят на рассылку администраторов."
+    ],
+    stack: ["KFSensor", "PowerShell", "Stunnel", "TCP/IP", "SMTP/TLS"],
+    results: [
+      "Honeypot развёрнут в сети и проверен на реальных сценариях атак.",
+      "Информационный шум исключён за счёт приоритетов, профиль адаптирован под инфраструктуру компании.",
+      "Обеспечена конфиденциальная и гарантированная доставка критических инцидентов команде администрирования."
+    ]
+  }
+];
+
+/* ---------- RENDER ---------- */
+const grid = document.getElementById('grid');
+
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function render(filter){
+  grid.innerHTML = '';
+  PROJECTS.forEach((p, i) => {
+    if (filter !== 'all' && p.cat !== filter) return;
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'card';
+    card.style.animationDelay = (i * 35) + 'ms';
+    card.innerHTML = `
+      <div class="card-top">
+        <span class="tag">${CATS[p.cat]}</span>
+        <span class="card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </div>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.summary)}</p>
+      <div class="card-foot">
+        <span>${esc(p.company)}</span>
+        <span>${esc(p.year)}</span>
+      </div>`;
+    card.addEventListener('click', () => openModal(p));
+    grid.appendChild(card);
+  });
+}
+
+/* ---------- MODAL ---------- */
+const modal = document.getElementById('modal');
+const modalBody = document.getElementById('modalBody');
+let lastFocus = null;
+
+function openModal(p){
+  lastFocus = document.activeElement;
+  document.getElementById('modalTag').textContent = CATS[p.cat];
+  document.getElementById('modalTitle').textContent = p.title;
+  document.getElementById('modalMeta').innerHTML =
+    `${esc(p.company)} · ${esc(p.role)} · ${esc(p.year)}`;
+
+  modalBody.innerHTML = `
+    <h4>Задача</h4>
+    <p>${esc(p.task)}</p>
+    <h4>Что сделано</h4>
+    <ul>${p.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+    <h4>Стек</h4>
+    <div class="stacklist">${p.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div>
+    <h4>Результат</h4>
+    <ul>${p.results.map(s => `<li>${esc(s)}</li>`).join('')}</ul>`;
+
+  modal.classList.add('is-open');
+  modalBody.parentNode.scrollTop = 0;
+  modal.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  document.getElementById('closeBtn').focus();
+}
+
+function closeModal(){
+  modal.classList.remove('is-open');
+  document.body.style.overflow = '';
+  if (lastFocus) lastFocus.focus();
+}
+
+document.getElementById('closeBtn').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal(); });
+
+/* ---------- FILTERS ---------- */
+document.getElementById('filters').addEventListener('click', e => {
+  const btn = e.target.closest('.filter');
+  if (!btn) return;
+  document.querySelectorAll('.filter').forEach(b => b.classList.remove('is-active'));
+  btn.classList.add('is-active');
+  render(btn.dataset.filter);
+});
+
+/* ---------- THEME ---------- */
+const root = document.documentElement;
+const saved = localStorage.getItem('theme');
+if (saved) root.dataset.theme = saved;
+document.getElementById('themeToggle').addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('theme', root.dataset.theme);
+});
+
+/* ---------- MOBILE NAV ---------- */
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('is-open');
+  burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+navLinks.addEventListener('click', e => {
+  if (e.target.tagName === 'A') {
+    navLinks.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
+  }
+});
+
+/* ---------- INIT ---------- */
+document.getElementById('year').textContent = new Date().getFullYear();
+render('all');
+</script>
+<script>
+(function () {
+  var img = document.getElementById('photoImg');
+  var fb = document.getElementById('photoFallback');
+  var input = document.getElementById('photoInput');
+  var KEY = 'portfolio-photo';
+
+  function showFallback() {
+    if (img) img.style.display = 'none';
+    if (fb) fb.hidden = false;
+  }
+
+  function render(src) {
+    img.src = src;
+    img.style.display = 'block';
+    if (fb) fb.hidden = true;
+  }
+
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (saved) render(saved);
+
+  img.addEventListener('load', function () {
+    if (fb) fb.hidden = true;
+    img.style.display = 'block';
+  });
+  img.addEventListener('error', showFallback);
+  if (img.complete && img.naturalWidth === 0) showFallback();
+
+  input.addEventListener('change', function () {
+    var file = input.files && input.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      render(reader.result);
+      try { localStorage.setItem(KEY, reader.result); } catch (e) {}
+    };
+    reader.readAsDataURL(file);
+  });
+})();
+</script>
+<script>
+/* логотип не загрузился — подставляем название компании текстом */
+document.querySelectorAll('.job-logo img').forEach(function (img) {
+  function miss() {
+    var box = img.parentElement;
+    if (!box) return;
+    var src = (img.getAttribute('src') || '').split('/').pop().replace(/\.(png|jpe?g|svg|webp)$/i, '');
+    box.classList.add('no-logo');
+    box.textContent = src.replace(/[-_]/g, ' ').toUpperCase() || 'КОМПАНИЯ';
+  }
+  img.addEventListener('error', miss);
+  if (img.complete && img.naturalWidth === 0) miss();
+});
+</script>
+</body>
+</html>
